@@ -1,0 +1,264 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: #000000;
+    --line-color: #32CD32;
+    --flower-center: #8B4513;
+    --leaf-color: #6B8E23;
+    --petal-color: #ffd700;
+    --secondary-petal-color: #ffbb00;
+}
+
+body {
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    color: #ffd700;
+    font-family: 'Georgia', serif;
+}
+
+/* --- ESTILOS PARA LA CABEZA DEL GIRASOL INICIAL --- */
+.initial-flower-head-only {
+    position: absolute;
+    width: 30vmin;
+    height: 30vmin;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.initial-flower-head-only:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.initial-flower-head-only .flower_center {
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    background-color: var(--flower-center);
+    border-radius: 50%;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.initial-flower-head-only .flower_petal {
+    position: absolute;
+    width: 7vmin;
+    height: 17vmin;
+    background-color: var(--petal-color);
+    border-radius: 50% / 60% 60% 40% 40%;
+    transform-origin: center center;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    margin-left: calc(-7vmin / 2);
+    margin-top: calc(-17vmin / 2);
+}
+
+.initial-flower-head-only .flower_petal-1 { transform: rotate(0deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-2 { transform: rotate(30deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-3 { transform: rotate(60deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-4 { transform: rotate(90deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-5 { transform: rotate(120deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-6 { transform: rotate(150deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-7 { transform: rotate(180deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-8 { transform: rotate(210deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-9 { transform: rotate(240deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-10 { transform: rotate(270deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-11 { transform: rotate(300deg) translateY(-8.5vmin); }
+.initial-flower-head-only .flower_petal-12 { transform: rotate(330deg) translateY(-8.5vmin); }
+
+
+/* --- ESTILOS DEL CONTENEDOR DE MENSAJE Y GIRASOL FINAL --- */
+.message-container {
+    padding: 30px 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    transform: translateY(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0px);
+}
+
+h1 {
+    font-size: 3em;
+    font-style: italic;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 5px rgba(255, 215, 0, 0.6);
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* --- ESTILOS PARA EL GIRASOL FINAL --- */
+.final-sunflower {
+    position: relative;
+    width: 280px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 3;
+    margin-top: 20px;
+}
+
+.final-sunflower .flower_wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.final-sunflower .flower_stem {
+    width: 15px;
+    height: 180px;
+    background-color: var(--line-color);
+    border-radius: 5px;
+    z-index: 0;
+    position: relative;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+    margin-bottom: -15px;
+}
+
+.final-sunflower .flower_center {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: var(--flower-center);
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    bottom: 165px;
+}
+
+.final-sunflower .flower_petal {
+    position: absolute;
+    width: 7vmin;
+    height: 17vmin;
+    background: linear-gradient(to bottom, var(--petal-color), var(--secondary-petal-color));
+    border-radius: 50% / 60% 60% 40% 40%;
+    transform-origin: center center;
+    z-index: 3;
+    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+    bottom: 165px;
+    left: 50%;
+    margin-left: calc(-7vmin / 2);
+    margin-top: calc(-17vmin / 2);
+}
+
+.final-sunflower .flower_petal-1 { transform: rotate(0deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-2 { transform: rotate(30deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-3 { transform: rotate(60deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-4 { transform: rotate(90deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-5 { transform: rotate(120deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-6 { transform: rotate(150deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-7 { transform: rotate(180deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-8 { transform: rotate(210deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-9 { transform: rotate(240deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-10 { transform: rotate(270deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-11 { transform: rotate(300deg) translateY(-8.5vmin); }
+.final-sunflower .flower_petal-12 { transform: rotate(330deg) translateY(-8.5vmin); }
+
+
+.final-sunflower .flower_leaf {
+    position: absolute;
+    width: 60px;
+    height: 40px;
+    background-color: var(--leaf-color);
+    border-radius: 0 50% 50% 50% / 0 100% 100% 0; /* Forma de hoja */
+    z-index: 0;
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Posicionamiento de las hojas del girasol final */
+.final-sunflower .flower_leaf-1 {
+    /* Hoja del lado derecho (mantenemos esta como estaba) */
+    left: calc(50% + 5px);
+    bottom: 110px;
+    transform-origin: left center;
+    transform: rotate(30deg);
+}
+
+.final-sunflower .flower_leaf-2 {
+    z-index: -100;
+    /* Hoja del lado izquierdo (reposicionamos y solo volteamos) */
+    left: calc(50% - 120px); /* Regresa a la posición inicial al lado izquierdo del tallo */
+    bottom: 60px; /* Regresa a la altura inicial en el tallo */
+    transform-origin: right center; /* Punto de pivote es el borde derecho de la hoja */
+    transform: rotate(-10deg) scaleX(-1); /* Ajusta la rotación y volteamos horizontalmente */
+}
+
+/* --- ESTILOS DE LOS PÉTALOS QUE CAEN POR TODA LA PÁGINA --- */
+.flowers-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: #ffd700;
+    border-radius: 50%;
+    opacity: 0;
+    animation: fall linear infinite;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.flower::before,
+.flower::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: inherit;
+    border-radius: 50%;
+    transform: rotate(45deg);
+}
+
+.flower::before { top: -5px; left: 5px; }
+.flower::after { top: 5px; left: -5px; }
+
+@keyframes fall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
