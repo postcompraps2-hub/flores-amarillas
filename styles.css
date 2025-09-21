@@ -262,3 +262,84 @@ h1 {
     0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
     100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
 }
+
+/* --- RESPONSIVE DESIGN: AJUSTES PARA PANTALLAS PEQUEÑAS (MÓVILES) --- */
+@media (max-width: 600px) {
+    /* Ajusta el tamaño del contenedor principal del mensaje */
+    .message-container {
+        padding: 20px;
+        width: 95%; /* Ocupa casi todo el ancho para no cortar el contenido */
+    }
+
+    /* Ajusta el tamaño del título para que no se salga de la pantalla */
+    h1 {
+        font-size: 1.8em;
+        letter-spacing: 1px;
+    }
+
+    /* Hace que el girasol inicial sea más pequeño en móviles */
+    .initial-flower-head-only {
+        width: 45vmin;
+        height: 45vmin;
+    }
+
+    /* Redimensiona la flor completa para que quepa en la pantalla */
+    .final-sunflower {
+        width: 70vmin; /* Aumenta el tamaño un poco para que sea más visible */
+        height: 80vh; /* Ajusta la altura relativa para que no se salga de la pantalla */
+    }
+
+    /* Asegura que los pétalos se vean proporcionales y no distorsionados */
+    .final-sunflower .flower_petal {
+        width: 10vmin;
+        height: 24vmin;
+        bottom: 30vh;
+        margin-left: calc(-10vmin / 2);
+        margin-top: calc(-24vmin / 2);
+    }
+    
+    .final-sunflower .flower_petal-1 { transform: rotate(0deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-2 { transform: rotate(30deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-3 { transform: rotate(60deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-4 { transform: rotate(90deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-5 { transform: rotate(120deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-6 { transform: rotate(150deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-7 { transform: rotate(180deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-8 { transform: rotate(210deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-9 { transform: rotate(240deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-10 { transform: rotate(270deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-11 { transform: rotate(300deg) translateY(-12vmin); }
+    .final-sunflower .flower_petal-12 { transform: rotate(330deg) translateY(-12vmin); }
+
+    /* Ajusta el tamaño y la posición del centro de la flor */
+    .final-sunflower .flower_center {
+        width: 15vmin;
+        height: 15vmin;
+        bottom: 30vh;
+    }
+
+    /* Ajusta el tallo para que sea más delgado */
+    .final-sunflower .flower_stem {
+        width: 3vmin;
+        height: 50vh;
+    }
+
+    /* Ajusta las hojas para que se posicionen correctamente con la flor redimensionada */
+    .final-sunflower .flower_leaf {
+        width: 15vmin;
+        height: 10vmin;
+    }
+    
+    .final-sunflower .flower_leaf-1 {
+        z-index: -1;
+        bottom: 20vh;
+        left: calc(50% + 1vmin);
+        transform: rotate(30deg);
+    }
+    
+    .final-sunflower .flower_leaf-2 {
+        bottom: 10vh;
+        left: calc(50% - 30vmin);
+        transform: rotate(-10deg) scaleX(-1);
+    }
+}
